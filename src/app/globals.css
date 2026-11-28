@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens ───────── */
+@theme {
+  --color-paper: #e8e5df;
+  --color-paper-hi: #efede8;
+  --color-ink: #1a1917;
+  --color-ink-2: #3a3833;
+  --color-muted: #8b857c;
+  --color-line: rgba(26, 25, 23, 0.14);
+  --color-night: #151412;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-anton), Impact, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+:root {
+  --pad: clamp(20px, 3vw, 44px);
+}
+
+html {
+  background: var(--color-paper);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: radial-gradient(120% 80% at 35% 30%, var(--color-paper-hi), var(--color-paper) 62%) fixed;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ───────── Type helpers ───────── */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+.display em {
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+/* ───────── Controls ───────── */
+.circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: background 0.35s var(--ease-soft), color 0.35s var(--ease-soft), border-color 0.35s;
+}
+.circle-btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+.pill-dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 11.5px;
+  transition: transform 0.3s var(--ease-soft), opacity 0.3s;
+}
+.pill-dark:hover {
+  transform: translateY(-1px);
+}
+.ulink {
+  font-size: 12px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.4s var(--ease-soft);
+}
+.ulink:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+/* ───────── Header ───────── */
+/* white + difference = ink on paper, white on the dark footer and photos */
+.site-header {
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* ───────── Motion ───────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.rise > * {
+  animation: rise 0.8s var(--ease-soft) both;
+}
+.rise > *:nth-child(2) { animation-delay: 0.05s; }
+.rise > *:nth-child(3) { animation-delay: 0.1s; }
+.rise > *:nth-child(4) { animation-delay: 0.15s; }
+.rise > *:nth-child(5) { animation-delay: 0.2s; }
+.rise > *:nth-child(6) { animation-delay: 0.25s; }
+.rise > *:nth-child(7) { animation-delay: 0.3s; }
+.rise > *:nth-child(8) { animation-delay: 0.35s; }
+.rise > *:nth-child(9) { animation-delay: 0.4s; }
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.shake {
+  animation: shake 0.3s 2;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
